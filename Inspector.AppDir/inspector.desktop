@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=MCP Inspector
+Comment=Allows debugging and testing of MCP servers
+Exec=AppRun
+Type=Application
+Categories=Utility;
+Terminal=true
+Icon=inspector
