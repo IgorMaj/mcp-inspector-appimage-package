@@ -1,0 +1,35 @@
+name: Monthly AppImage Release
+
+on:
+  schedule:
+    # 1st day of every month at 03:00 UTC
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build AppImage
+        run: |
+          chmod +x ./run-all.sh
+          chmod +x ./pull-bun.sh
+          chmod +x ./install-app.sh
+          chmod +x ./package-app.sh
+          ./run-all.sh
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: monthly-${{ github.run_number }}
+          name: Monthly build ${{ github.run_number }}
+          generate_release_notes: true
+          files: |
+            *.AppImage
