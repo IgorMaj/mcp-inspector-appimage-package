@@ -25,11 +25,38 @@ jobs:
           chmod +x ./package-app.sh
           ./run-all.sh
 
+      - name: Set release version
+        id: version
+        run: |
+          echo "month=$(date -u +'%Y-%m')" >> "$GITHUB_OUTPUT"
+          echo "name=$(date -u +'%B %Y')" >> "$GITHUB_OUTPUT"
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: monthly-${{ github.run_number }}
-          name: Monthly build ${{ github.run_number }}
+          tag_name: mcp-web-inspector-${{ steps.version.outputs.month }}
+          name: MCP Web Inspector — ${{ steps.version.outputs.name }}
           generate_release_notes: true
           files: |
             *.AppImage
+
+      - name: Delete old monthly releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          releases=$(gh release list \
+            --limit 100 \
+            --json tagName,isDraft,isPrerelease \
+            --jq '.[] |
+              select(
+                .isDraft == false and
+                .isPrerelease == false and
+                (.tagName | startswith("mcp-web-inspector-"))
+              ) |
+              .tagName' \
+            | tail -n +7)
+
+          for tag in $releases; do
+            echo "Deleting old release: $tag"
+            gh release delete "$tag" --yes
+          done
