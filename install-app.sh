@@ -41,7 +41,8 @@ cd "$TMP_DIR/inspector"
 echo "Installing dependencies..."
 $BUN_PATH install
 
-echo "Building..."
+echo "Building Web Client..."
+cd "$TMP_DIR/inspector/clients/web"
 $BUN_PATH run build
 
 echo "Preparing $APP_DIR..."
@@ -51,7 +52,6 @@ rm -rf "$APP_DIR"/* "$APP_DIR"/.[!.]* "$APP_DIR"/..?*
 echo "Copying build artifacts..."
 cp -R "$TMP_DIR/inspector/clients/web/build" "$APP_DIR/"
 cp -R "$TMP_DIR/inspector/clients/web/dist" "$APP_DIR/"
-cp -R node_modules "$APP_DIR/"
 
 echo "Cleaning up temporary directory..."
 rm -rf "$TMP_DIR"
