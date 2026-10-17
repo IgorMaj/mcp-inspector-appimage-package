@@ -1,3 +1,3 @@
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/bun" "$HERE/usr/app/build/index.js" "$@"
+exec "$HERE/usr/bin/bun" --no-install "$HERE/usr/app/build/index.js" "$@"

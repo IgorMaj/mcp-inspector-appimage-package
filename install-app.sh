@@ -53,6 +53,12 @@ echo "Copying build artifacts..."
 cp -R "$TMP_DIR/inspector/clients/web/build" "$APP_DIR/"
 cp -R "$TMP_DIR/inspector/clients/web/dist" "$APP_DIR/"
 
+echo "Creating & Copying prod node_modules..."
+cd "$TMP_DIR/inspector"
+rm -rf node_modules
+$BUN_PATH install --production --frozen-lockfile
+cp -R node_modules "$APP_DIR/"
+
 echo "Cleaning up temporary directory..."
 rm -rf "$TMP_DIR"
 
