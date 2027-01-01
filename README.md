@@ -12,11 +12,11 @@
 ./run-all.sh
 ```
 
- The individual scripts handle the following steps:
+The individual scripts handle the following steps:
 
- 1. Download the latest **Bun** binary from GitHub and place it in the AppDir.
+1. Download the latest **Bun** binary from GitHub and place it in the AppDir.
 2. Clone the latest **MCP Inspector** source.
-3. Install its dependencies and build the JavaScript application using Bun.
+3. Install its dependencies and build the JavaScript application using Node to ensure maximum compatibility.
 4. Copy the required application files, runtime and metadata into the AppDir.
 5. Download the latest **appimagetool**.
 6. Use `appimagetool` to create the final AppImage.
@@ -27,7 +27,7 @@
 
  A GitHub Actions workflow runs the complete build **once a month**.
 
- Each run rebuilds the AppImage using the latest available Bun, MCP Inspector source and `appimagetool`, then publishes the resulting AppImage as a GitHub release.
+ Each run rebuilds the AppImage using the latest available Bun, Node, MCP Inspector source and `appimagetool`, then publishes the resulting AppImage as a GitHub release.
 
  ## Why this project?
 
